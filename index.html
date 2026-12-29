@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kunal Lende - Electrical Engineer specializing in solar cell manufacturing, PV testing and characterization, EV validation, and product reliability.">
+  <meta name="author" content="Kunal Lende">
+  <title>Kunal Lende | Electrical Engineer - Solar Cell Manufacturing & PV Testing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: rgba(13, 25, 43, 0.86);
+      --panel-strong: rgba(17, 32, 53, 0.94);
+      --text: #f8fafc;
+      --muted: #a8b5c7;
+      --line: rgba(255, 255, 255, 0.12);
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --accent-3: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 22px 70px rgba(0, 0, 0, 0.36);
+      --radius: 10px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Manrope", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(34, 197, 94, 0.14), transparent 32rem),
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.13), transparent 30rem),
+        var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .section-copy,
+    .hero-subtitle,
+    .card p,
+    .list,
+    .contact-list,
+    .mini-card span,
+    .metric span {
+      font-weight: 500;
+    }
+
+    .hero-subtitle,
+    .section-copy {
+      max-width: 68ch;
+    }
+
+    h1, h2, h3, .role, .brand {
+      letter-spacing: -0.01em;
+    }
+    :target { scroll-margin-top: 96px; }
+
+    .container { width: min(100% - 40px, var(--max)); margin: 0 auto; }
+
+    .scope-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.35) 70%, transparent);
+    }
+
+    .scope-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(7, 17, 31, 0.9));
+    }
+
+    .scope-bg svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.78; }
+    .renewable-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.34;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.95), rgba(0,0,0,0.42) 64%, transparent);
+    }
+
+    .renewable-bg svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .solar-cell {
+      fill: rgba(56, 189, 248, 0.055);
+      stroke: rgba(56, 189, 248, 0.16);
+      stroke-width: 1;
+    }
+
+    .solar-panel {
+      animation: solarGlow 5.8s ease-in-out infinite;
+    }
+
+    .turbine-blade {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: turbineSpin 12s linear infinite;
+      stroke: rgba(226, 232, 240, 0.24);
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+
+    .turbine-mast,
+    .renewable-line {
+      stroke: rgba(226, 232, 240, 0.18);
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    .energy-flow {
+      fill: none;
+      stroke: rgba(245, 158, 11, 0.28);
+      stroke-width: 2.5;
+      stroke-dasharray: 10 18;
+      animation: flowDash 4.8s linear infinite;
+    }
+
+    @keyframes turbineSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes solarGlow {
+      0%, 100% { opacity: 0.58; }
+      50% { opacity: 0.95; }
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -160; }
+    }
+
+    .wave {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1500;
+      stroke-dashoffset: 1500;
+      animation: traceWave 7s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.42));
+    }
+
+    .wave-main { stroke: rgba(34, 197, 94, 0.74); stroke-width: 3.2; }
+    .wave-soft { stroke: rgba(56, 189, 248, 0.34); stroke-width: 2; animation-delay: 1.6s; }
+    .scan { fill: rgba(34, 197, 94, 0.08); animation: scanScope 6s ease-in-out infinite; }
+
+    @keyframes traceWave {
+      0% { stroke-dashoffset: 1500; opacity: 0; }
+      12% { opacity: 1; }
+      72% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -1500; opacity: 0; }
+    }
+
+    @keyframes scanScope {
+      0%, 100% { transform: translateX(-20%); opacity: 0; }
+      18%, 72% { opacity: 1; }
+      84% { transform: translateX(120%); opacity: 0; }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 17, 31, 0.9);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; white-space: nowrap; }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      border-radius: 50%;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.08);
+    }
+
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      position: relative;
+      display: inline-flex;
+      min-height: 36px;
+      align-items: center;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 1px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links a.active { color: var(--text); outline: none; }
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after,
+    .nav-links a.active::after { transform: scaleX(1); }
+
+    main, .footer { position: relative; z-index: 1; }
+
+    .hero { min-height: calc(100vh - 74px); display: grid; align-items: center; padding: 74px 0 58px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(330px, 0.88fr);
+      gap: 54px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow::before { content: ""; width: 30px; height: 2px; background: var(--accent); }
+
+    h1 {
+      max-width: 820px;
+      font-size: clamp(2.35rem, 5.4vw, 4.85rem);
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .accent-text { color: #86efac; }
+
+    .hero-subtitle {
+      max-width: 730px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.14rem);
+    }
+
+    .hero-actions, .contact-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      font-weight: 900;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(34, 197, 94, 0.18); outline: none; }
+    .btn-primary { background: var(--accent); color: #05130c; }
+    .btn-secondary { border-color: var(--line); background: rgba(255,255,255,0.06); color: var(--text); }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .mini-card, .card, .timeline-item, .hero-panel, .contact-band {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.18);
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+    }
+
+    .mini-card { padding: 18px; animation: riseIn 700ms ease both; }
+    .mini-card:nth-child(2) { animation-delay: 100ms; }
+    .mini-card:nth-child(3) { animation-delay: 200ms; }
+    .mini-card strong { display: block; font-size: 0.96rem; }
+    .mini-card span { display: block; margin-top: 6px; color: var(--muted); font-size: 0.9rem; }
+
+    .mini-card:hover, .card:hover, .timeline-item:hover, .contact-band:hover {
+      transform: translateY(-6px);
+      border-color: rgba(34, 197, 94, 0.38);
+      background: var(--panel-strong);
+      box-shadow: 0 24px 58px rgba(0,0,0,0.28);
+    }
+
+    .hero-panel { overflow: hidden; animation: riseIn 760ms ease both; animation-delay: 160ms; }
+
+    .profile-shell {
+      display: grid;
+      place-items: center;
+      padding: 34px 24px 20px;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(34, 197, 94, 0.18), transparent 54%),
+        linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0));
+    }
+
+    .portrait {
+      width: min(76%, 296px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 5px solid rgba(255,255,255,0.9);
+      background:
+        linear-gradient(180deg, rgba(7,17,31,0.03), rgba(7,17,31,0.1)),
+        url("Profile.webp") center 14% / cover;
+      box-shadow: 0 22px 56px rgba(0,0,0,0.38), 0 0 0 11px rgba(34,197,94,0.1);
+      animation: profilePulse 5s ease-in-out infinite;
+    }
+
+    .hero-card-body { padding: 24px; }
+    .status-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .status-row p, .muted { color: var(--muted); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: #bbf7d0;
+      font-size: 0.78rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: blink 1.8s ease-in-out infinite; }
+
+    .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .metric { min-height: 96px; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; background: rgba(255,255,255,0.05); }
+    .metric strong { display: block; font-size: 1.32rem; line-height: 1.1; }
+    .metric span { display: block; margin-top: 6px; color: var(--muted); font-size: 0.78rem; line-height: 1.35; }
+
+    .section { padding: 88px 0; border-top: 1px solid rgba(255,255,255,0.07); }
+    .section-head { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(280px, 0.28fr); gap: 32px; align-items: end; margin-bottom: 34px; }
+    .section-kicker { color: var(--accent-2); font-size: 0.78rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; }
+    h2 { margin-top: 10px; font-size: clamp(1.75rem, 3vw, 2.65rem); line-height: 1.05; font-weight: 900; }
+    .section-copy { color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 24px; min-height: 100%; animation: riseIn 720ms ease both; }
+    .card h3 { font-size: 1.04rem; line-height: 1.35; }
+    .card p { margin-top: 10px; color: var(--muted); }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag { border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; color: #dbeafe; background: rgba(56,189,248,0.08); font-size: 0.78rem; font-weight: 800; }
+
+    .timeline { display: grid; gap: 16px; }
+    .timeline-item { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 24px; animation: riseIn 720ms ease both; }
+    .date { color: var(--accent); font-weight: 900; }
+    .role { color: var(--text); font-weight: 900; font-size: 1.08rem; }
+    .company { margin-top: 4px; color: var(--accent-2); font-weight: 800; }
+    .list { margin-top: 14px; padding-left: 20px; color: var(--muted); }
+    .list li { margin-top: 8px; }
+
+    .project-card { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .project-top { display: flex; justify-content: space-between; gap: 14px; }
+    .project-index { color: var(--accent-3); font-weight: 900; }
+
+    .skills-wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .skill-group h3 { color: var(--accent-2); font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .skill-group ul { margin-top: 14px; list-style: none; color: var(--muted); }
+    .skill-group li { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+    .credentials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .credential-feature { grid-column: 1 / -1; display: block; }
+.credential-link { display: inline-flex; align-items: center; justify-content: center; margin-top: 18px; border: 1px solid rgba(34,197,94,0.32); border-radius: var(--radius); background: rgba(34,197,94,0.10); color: var(--accent); padding: 10px 14px; font: inherit; font-weight: 900; cursor: pointer; transition: color 180ms ease, transform 180ms ease, border-color 180ms ease, background 180ms ease; }
+    .credential-link:hover, .credential-link:focus-visible { color: #86efac; transform: translateY(-2px); border-color: rgba(134,239,172,0.52); background: rgba(34,197,94,0.16); outline: none; }
+
+    .contact-band { padding: 34px; background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(56,189,248,0.08)), var(--panel); }
+    .credential-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 18px;
+      border: 1px solid rgba(34,197,94,0.32);
+      border-radius: var(--radius);
+      background: rgba(34,197,94,0.10);
+      color: var(--accent);
+      padding: 10px 14px;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      transition: color 180ms ease, transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .credential-link:hover,
+    .credential-link:focus-visible {
+      color: #86efac;
+      transform: translateY(-2px);
+      border-color: rgba(134,239,172,0.52);
+      background: rgba(34,197,94,0.16);
+      outline: none;
+    }
+
+    .cert-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(3, 10, 20, 0.78);
+      backdrop-filter: blur(12px);
+    }
+
+    .cert-modal.active { display: flex; }
+
+    .cert-dialog {
+      width: min(100%, 980px);
+      max-height: min(88vh, 760px);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #0b1627;
+      box-shadow: var(--shadow);
+      animation: riseIn 220ms ease both;
+    }
+
+    .cert-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .cert-modal-title { font-weight: 900; color: var(--text); }
+
+    .cert-close {
+      width: 38px;
+      height: 38px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font: inherit;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .cert-close:hover,
+    .cert-close:focus-visible {
+      border-color: rgba(239,68,68,0.45);
+      color: #fecaca;
+      outline: none;
+    }
+
+    .cert-frame-wrap { min-height: 320px; background: #111827; }
+
+    .cert-frame-wrap iframe,
+    .cert-frame-wrap img {
+      width: 100%;
+      height: min(76vh, 680px);
+      display: block;
+      border: 0;
+      object-fit: contain;
+      background: #111827;
+    }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.45fr); gap: 30px; align-items: center; }
+    .contact-list { display: grid; gap: 12px; color: var(--muted); }
+    .contact-list a { color: var(--text); font-weight: 800; overflow-wrap: anywhere; }
+
+    .reveal { opacity: 0; transform: translateY(18px); }
+    .reveal.visible { opacity: 1; transform: translateY(0); transition: opacity 600ms ease, transform 600ms ease; }
+
+    .footer { padding: 34px 0; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.9rem; }
+    .footer .container { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    @keyframes riseIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes profilePulse { 0%,100% { box-shadow: 0 22px 56px rgba(0,0,0,0.38), 0 0 0 11px rgba(34,197,94,0.1); } 50% { box-shadow: 0 22px 56px rgba(0,0,0,0.38), 0 0 0 16px rgba(56,189,248,0.1); } }
+    @keyframes blink { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 980px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 16px 0; }
+      .nav-links { width: 100%; justify-content: flex-start; overflow-x: auto; padding-bottom: 4px; }
+      .hero { min-height: auto; }
+      .hero-grid, .section-head, .contact-grid, .credential-feature { grid-template-columns: 1fr; }
+      .grid, .skills-wrap, .hero-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline-item { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(100% - 28px, var(--max)); }
+      .nav-links { gap: 16px; font-size: 0.84rem; }
+      .hero { padding: 54px 0 36px; }
+      .hero-actions, .contact-actions { flex-direction: column; }
+      .btn { width: 100%; }
+      .metric-grid, .grid, .skills-wrap, .credentials, .credential-feature, .hero-highlights { grid-template-columns: 1fr; }
+      .portrait { width: min(70vw, 260px); }
+      .section { padding: 64px 0; }
+      .contact-band { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scope-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <rect class="scan" x="0" y="0" width="220" height="900"></rect>
+      <path class="wave wave-main" d="M-80 470 C20 470 45 470 82 470 L126 470 L150 430 L182 514 L214 470 L270 470 C318 470 338 470 382 470 L418 470 L444 405 L482 542 L520 470 L600 470 C644 470 670 470 710 470 L748 470 L776 438 L812 500 L846 470 L930 470 C972 470 990 470 1032 470 L1068 470 L1098 390 L1140 558 L1182 470 L1280 470 C1332 470 1360 470 1520 470"></path>
+      <path class="wave wave-soft" d="M-120 310 C-20 310 18 310 80 310 C124 258 164 258 210 310 C256 362 296 362 342 310 C388 258 428 258 474 310 C520 362 560 362 606 310 C652 258 692 258 738 310 C784 362 824 362 870 310 C916 258 956 258 1002 310 C1048 362 1088 362 1134 310 C1180 258 1220 258 1266 310 C1312 362 1352 362 1500 310"></path>
+    </svg>
+  </div>
+  <div class="renewable-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <g class="solar-panel" transform="translate(930 565) skewX(-18)">
+        <rect class="solar-cell" x="0" y="0" width="92" height="42" rx="4"></rect>
+        <rect class="solar-cell" x="102" y="0" width="92" height="42" rx="4"></rect>
+        <rect class="solar-cell" x="204" y="0" width="92" height="42" rx="4"></rect>
+        <rect class="solar-cell" x="0" y="52" width="92" height="42" rx="4"></rect>
+        <rect class="solar-cell" x="102" y="52" width="92" height="42" rx="4"></rect>
+        <rect class="solar-cell" x="204" y="52" width="92" height="42" rx="4"></rect>
+        <rect class="solar-cell" x="0" y="104" width="92" height="42" rx="4"></rect>
+        <rect class="solar-cell" x="102" y="104" width="92" height="42" rx="4"></rect>
+        <rect class="solar-cell" x="204" y="104" width="92" height="42" rx="4"></rect>
+      </g>
+      <g transform="translate(185 560)">
+        <line class="turbine-mast" x1="0" y1="0" x2="0" y2="190"></line>
+        <circle cx="0" cy="0" r="7" fill="rgba(226,232,240,0.28)"></circle>
+        <g class="turbine-blade">
+          <line x1="0" y1="0" x2="0" y2="-78"></line>
+          <line x1="0" y1="0" x2="68" y2="42"></line>
+          <line x1="0" y1="0" x2="-68" y2="42"></line>
+        </g>
+      </g>
+      <g transform="translate(1210 265) scale(0.72)">
+        <line class="turbine-mast" x1="0" y1="0" x2="0" y2="190"></line>
+        <circle cx="0" cy="0" r="7" fill="rgba(226,232,240,0.22)"></circle>
+        <g class="turbine-blade">
+          <line x1="0" y1="0" x2="0" y2="-78"></line>
+          <line x1="0" y1="0" x2="68" y2="42"></line>
+          <line x1="0" y1="0" x2="-68" y2="42"></line>
+        </g>
+      </g>
+      <path class="energy-flow" d="M120 760 C330 670 430 720 610 610 C790 500 960 530 1280 390"></path>
+      <path class="renewable-line" d="M860 735 C1010 690 1170 704 1340 650"></path>
+    </svg>
+  </div>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Kunal Lende home">
+        <span class="brand-mark brand-initials" aria-label="Kunal Lende initials">KL</span>
+        <span>Kunal Lende</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Electrical Engineer · Solar Cell Manufacturing · PV Testing & Characterization</p>
+          <h1>Solar cell manufacturing, PV characterization, and <span class="accent-text">product validation</span>.</h1>
+          <p class="hero-subtitle">I am Kunal Lende, an Electrical Engineer with experience in solar cell manufacturing and process monitoring, R&amp;D testing, EV inverter validation, and electrical diagnostics. I work across process parameter monitoring, PV testing, instrumentation, data analysis, troubleshooting, and root-cause analysis.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="Kunal_Lende_Solar.pdf" target="_blank" rel="noopener">View Resume</a>
+            <a class="btn btn-secondary" href="mailto:connectkunallende@gmail.com">Contact Me</a>
+          </div>
+          <div class="hero-highlights" aria-label="Professional highlights">
+            <div class="mini-card"><strong>Solar Manufacturing</strong><span>Cell metallization, printing processes, and process monitoring.</span></div>
+            <div class="mini-card"><strong>PV Testing</strong><span>Micro-VU inspection, PL imaging, and EL inspection familiarity.</span></div>
+            <div class="mini-card"><strong>Validation &amp; R&amp;D</strong><span>EV inverter testing, electrical diagnostics, and reliability validation.</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Professional summary">
+          <div class="profile-shell"><div class="portrait" role="img" aria-label="Kunal Lende profile photo"></div></div>
+          <div class="hero-card-body">
+            <div class="status-row">
+              <div><strong>Available for engineering roles</strong><p>R&D, validation, testing, and electrical systems.</p></div>
+              <span class="status-pill"><span class="dot"></span> Open</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><strong>1+</strong><span>Year EV and R&D exposure</span></div>
+              <div class="metric"><strong>4</strong><span>Industry and research internships</span></div>
+              <div class="metric"><strong>EV</strong><span>Inverter validation focus</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section reveal" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="section-kicker">Professional Experience</p><h2>Experience across solar cell manufacturing, automotive R&amp;D, and renewable energy research.</h2></div>
+          <p class="section-copy">Hands-on work in process monitoring, product validation, electrical diagnostics, production reporting, and technical problem solving.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="date">Jul 2026 - Present</div>
+            <div><p class="role">Assistant Engineer - Printer</p><p class="company">Premier Energies International Pvt. Ltd.</p><ul class="list">
+              <li>Monitor solar cell metallization and printing processes, including finger, busbar, and pad printing, in line with SOPs, process specifications, and quality standards.</li>
+              <li>Maintain Hourly Production Reports, Screen &amp; Paste Data, Electrical Rejection (ER) Reports, Shift Summary Reports, and MIS data.</li>
+              <li>Compile, verify, and analyze production data for shift-wise performance monitoring, traceability, and operational efficiency.</li>
+              <li>Monitor critical process parameters, identify deviations, and support troubleshooting and root-cause analysis.</li>
+              <li>Coordinate with production operators and cross-functional teams to support safe, efficient workflows and daily production targets.</li>
+              <li>Develop technical familiarity with Micro-VU dimensional inspection, Photoluminescence (PL) imaging, and Electroluminescence (EL) inspection.</li>
+            </ul></div>
+          </article>
+          <article class="timeline-item">
+            <div class="date">Jun 2025 - Jul 2026</div>
+            <div><p class="role">Associate Trainee - R&amp;D</p><p class="company">ADVIK Hi-Tech Pvt. Ltd.</p><ul class="list">
+              <li>Executed PVP/DVP validation activities for automotive electrical and electromechanical systems.</li>
+              <li>Performed electrical diagnostics using oscilloscopes, DAQ systems, programmable power supplies, and insulation testers.</li>
+              <li>Conducted 50+ reliability, endurance, and environmental validation tests for automotive components.</li>
+              <li>Supported product-failure root-cause analysis and corrective-action activities.</li>
+              <li>Prepared 30+ validation reports, SOPs, and engineering records for product development.</li>
+            </ul></div>
+          </article>
+          <article class="timeline-item">
+            <div class="date">Dec 2024 - May 2025</div>
+            <div><p class="role">R&amp;D Intern</p><p class="company">TACO Prestolite Electric Pvt. Ltd.</p><ul class="list">
+              <li>Conducted validation and performance testing of EV traction inverter systems under multiple test conditions.</li>
+              <li>Supported failure analysis and troubleshooting using electrical test equipment.</li>
+              <li>Assisted with End-of-Line (EOL) testing and manufacturing quality-improvement activities.</li>
+              <li>Collaborated with cross-functional teams on validation and product-quality improvement; represented the organization at the Tata AutoComp QCC Competition 2025 as a member of Team Spark.</li>
+            </ul></div>
+          </article>
+          <article class="timeline-item">
+            <div class="date">May 2024 - Jul 2024</div>
+            <div><p class="role">Research Intern - Department of Railroad &amp; Electrical Engineering</p><p class="company">Woosong University, Republic of Korea</p><ul class="list">
+              <li>Researched renewable-energy systems, microgrids, sustainable power generation, and energy-management concepts.</li>
+              <li>Reviewed renewable-energy integration and distributed-generation approaches; prepared technical analysis and research documentation.</li>
+            </ul></div>
+          </article>
+          <article class="timeline-item">
+            <div class="date">Dec 2023 - Jan 2024</div>
+            <div><p class="role">Design Intern</p><p class="company">Sai Samarth Engineering Company</p><ul class="list">
+              <li>Designed and reviewed 10+ electrical schematics using AutoCAD.</li>
+              <li>Supported technical documentation and circuit-layout accuracy.</li>
+            </ul></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="section-kicker">Projects</p><h2>Selected work that shows engineering depth, tools, and real-world problem solving.</h2></div>
+          <p class="section-copy">Project work combines industrial monitoring, sensor-based alerts, team leadership, and published technical research.</p>
+        </div>
+        <div class="grid">
+          <article class="card project-card"><div><div class="project-top"><h3>Industry Monitoring &amp; Security System Using IoT</h3><span class="project-index">01</span></div><p>Developed an IoT-enabled industrial monitoring system using multiple sensors and real-time monitoring and alert functions. Led a six-member team during the project.</p><div class="tag-row"><span class="tag">IoT</span><span class="tag">Sensors</span><span class="tag">Real-time Alerts</span></div></div><a class="credential-link" href="https://www.ijfmr.com/papers/2024/5/29602.pdf" target="_blank" rel="noopener">Read published paper</a>
+              <a class="credential-link" href="https://krunallende.github.io/industry-monitoring-simulator/" target="_blank" rel="noopener">Explore project simulation</a></article>
+          <article class="card project-card"><div><div class="project-top"><h3>EV Traction Inverter Validation</h3><span class="project-index">02</span></div><p>Conducted validation and performance testing of EV traction inverter systems under multiple test conditions, supporting failure analysis and troubleshooting.</p><div class="tag-row"><span class="tag">EV</span><span class="tag">Inverter</span><span class="tag">Testing</span></div></div></article>
+          <article class="card project-card"><div><div class="project-top"><h3>Renewable Energy &amp; Microgrid Research</h3><span class="project-index">03</span></div><p>Researched renewable-energy systems, microgrids, sustainable power generation, energy management, and distributed-generation integration at Woosong University.</p><div class="tag-row"><span class="tag">Microgrid</span><span class="tag">Renewables</span><span class="tag">Energy Management</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="section-kicker">Technical Skills</p><h2>Testing discipline, electrical fundamentals, and tool fluency.</h2></div>
+          <p class="section-copy">My strengths sit at the intersection of lab execution, electrical analysis, documentation, and continuous learning.</p>
+        </div>
+        <div class="skills-wrap">
+          <div class="card skill-group"><h3>Solar Manufacturing &amp; Process</h3><ul><li>Solar-cell printing processes</li><li>Process parameter monitoring</li><li>Process deviation follow-up</li><li>SOP compliance</li><li>Continuous improvement</li></ul></div>
+          <div class="card skill-group"><h3>Testing &amp; Validation</h3><ul><li>PVP/DVP validation</li><li>Electrical testing</li><li>Reliability &amp; endurance testing</li><li>Environmental testing</li><li>EOL testing</li><li>Root-cause analysis</li></ul></div>
+          <div class="card skill-group"><h3>Instrumentation &amp; Diagnostics</h3><ul><li>Oscilloscope and DAQ systems</li><li>Programmable power supply</li><li>DMM and LCR meter</li><li>Power analyzer</li><li>Insulation tester</li><li>Thermal imaging</li></ul></div>
+          <div class="card skill-group"><h3>EV &amp; Electrical Systems</h3><ul><li>EV inverter validation</li><li>Motor performance testing</li><li>CAN/LIN diagnostics</li><li>CANalyzer and data logging</li><li>High-voltage diagnostics</li></ul></div>
+          <div class="card skill-group"><h3>Renewable Energy</h3><ul><li>Solar PV systems</li><li>Microgrids</li><li>Distributed generation</li><li>Energy storage</li><li>Renewable-energy integration</li></ul></div>
+          <div class="card skill-group"><h3>Tools &amp; Documentation</h3><ul><li>MATLAB and AutoCAD</li><li>PLC programming</li><li>Engineering reports</li><li>SOP/WI preparation</li><li>V&amp;V documentation</li><li>Kaizen</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="education">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="section-kicker">Education & Credentials</p><h2>Electrical engineering foundation backed by certificates and applied projects.</h2></div>
+          <p class="section-copy">Explore verified education records, internship certificates, technical workshops, and research publication credentials.</p>
+        </div>
+        <div class="credentials">
+          <article class="card credential-feature"><div><h3>Certifications</h3><p>Additional technical learning across renewable energy, quality improvement, and industrial automation.</p><div class="tag-row"><span class="tag">Clean &amp; Renewable Energy</span><span class="tag">Six Sigma</span><span class="tag">PLC</span><span class="tag">SCADA</span></div><ul class="list"><li>Diploma in Technologies for Clean &amp; Renewable Energy Production</li><li>Six-Sigma Assessment</li><li>PLC Programming</li><li>Industrial Automation with SCADA</li></ul></div></article>
+          <article class="card"><h3>B.Tech - Electrical Engineering</h3><p>G H Raisoni College of Engineering &amp; Management, Nagpur · 2025</p><a class="credential-link" href="documents/B.Tech-Final.pdf" target="_blank" rel="noopener">View Grade Card</a></article>
+          <article class="card"><h3>Diploma - Electrical Engineering</h3><p>P R Patil Institute of Polytechnic &amp; Technology · 2022 · First Class with Distinction</p><a class="credential-link" href="documents/Diploma-Certificate.pdf" target="_blank" rel="noopener">View Diploma Certificate</a></article>
+          <article class="card"><h3>HSC - Science</h3><p>Shri R R Lahoti Science College, Morshi · 2020</p></article>
+          <article class="card"><h3>SSC</h3><p>Shivaji Higher Secondary School, Morshi · 2018</p></article>
+          <article class="card"><h3>Sai Samarth Engineering Company</h3><p>30-day internship in control panel designing using AutoCAD Electrical · December 2023.</p><a class="credential-link" href="documents/Sai-Samarth-Internship.pdf" target="_blank" rel="noopener">View Internship Certificate</a></article>
+          <article class="card"><h3>Power BI Workshop</h3><p>OfficeMaster · Certificate of completion · September 2025.</p><a class="credential-link" href="documents/Power-BI-Certificate.pdf" target="_blank" rel="noopener">View Certificate</a></article>
+          <article class="card"><h3>Institution of Engineers (India)</h3><p>Member, 2024-2025. Organized 5+ technical workshops.</p></article>
+          <article class="card"><h3>Hope Unity Foundation</h3><p>Member, 2023-2024. Led a fundraising campaign that raised ₹10,000+.</p></article>
+          <article class="card"><h3>TACO Prestolite Electric</h3><p>R&amp;D internship in development, validation, and process optimization of EV inverters and motors.</p><a class="credential-link" href="documents/TACO-Internship.pdf" target="_blank" rel="noopener">View Internship Certificate</a></article>
+          <article class="card"><h3>Woosong University, South Korea</h3><p>Research Internship Program 2024 · Renewable Energy &amp; Microgrid · May–July 2024.</p><a class="credential-link" href="documents/Woosong-Research-Internship.pdf" target="_blank" rel="noopener">View Research Certificate</a></article>
+          <article class="card"><h3>TATA AutoComp QCC Competition 2025</h3><p>Represented TACO Prestolite Electric as a member of Team Spark in the quality circle competition.</p><div class="tag-row"><span class="tag">QCC 2025</span><span class="tag">Team Spark</span><span class="tag">Quality Improvement</span></div></article>
+          <article class="card"><h3>IJFMR Research Publication</h3><p>Published “Industry Monitoring &amp; Security System Using IoT” · Volume 6, Issue 5 · Paper ID 29602.</p><a class="credential-link" href="documents/Publication-Certificate.pdf" target="_blank" rel="noopener">View Publication Certificate</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact">
+      <div class="container">
+        <div class="contact-band">
+          <div class="contact-grid">
+            <div><p class="section-kicker">Contact</p><h2>Let us build reliable solar and electrical technologies.</h2><p class="section-copy">I am open to opportunities in electrical R&D, EV validation, testing, product reliability, and engineering trainee roles.</p><div class="contact-actions"><a class="btn btn-primary" href="mailto:connectkunallende@gmail.com">Email Me</a><a class="btn btn-secondary" href="Kunal_Lende_Solar.pdf" target="_blank" rel="noopener">Download Resume</a></div></div>
+            <div class="contact-list"><p>Email: <a href="mailto:connectkunallende@gmail.com">connectkunallende@gmail.com</a></p><p>Phone: <a href="tel:+917219087342">+91 72190 87342</a></p><p>LinkedIn: <a href="https://www.linkedin.com/in/kunal-lende-52b84127a" target="_blank" rel="noopener">kunal-lende</a></p><p>Location: Amravati, Maharashtra</p></div>
+          </div>
+      </div>
+    </section>
+  </main>
+  <div class="cert-modal" id="certModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="cert-dialog">
+      <div class="cert-modal-header">
+        <p class="cert-modal-title" id="certModalTitle">Certificate</p>
+        <button class="cert-close" type="button" aria-label="Close certificate">×</button>
+      </div>
+      <div class="cert-frame-wrap" id="certFrameWrap"></div>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="container"><p>&copy; 2026 Kunal Lende. Professional Portfolio.</p><p>Built for GitHub Pages.</p></div></footer>
+
+  <script>
+    const revealItems = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.14 });
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    sections.forEach((section) => navObserver.observe(section));
+    const certModal = document.getElementById('certModal');
+    const certFrameWrap = document.getElementById('certFrameWrap');
+    const certTitle = document.getElementById('certModalTitle');
+    const certClose = document.querySelector('.cert-close');
+    let lastCertButton = null;
+
+    function openCertificate(button) {
+      const src = button.dataset.certSrc;
+      const title = button.dataset.certTitle || 'Certificate';
+      lastCertButton = button;
+      certTitle.textContent = title;
+      certFrameWrap.replaceChildren();
+
+      const isImage = /\.(png|jpe?g|webp|gif)$/i.test(src);
+      const viewer = document.createElement(isImage ? 'img' : 'iframe');
+      viewer.src = src;
+      viewer.title = title;
+      if (isImage) viewer.alt = title;
+      certFrameWrap.appendChild(viewer);
+
+      certModal.classList.add('active');
+      certModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      certClose.focus();
+    }
+
+    function closeCertificate() {
+      certModal.classList.remove('active');
+      certModal.setAttribute('aria-hidden', 'true');
+      certFrameWrap.replaceChildren();
+      document.body.style.overflow = '';
+      if (lastCertButton) lastCertButton.focus();
+    }
+
+    document.querySelectorAll('.cert-toggle').forEach((button) => {
+      button.addEventListener('click', () => openCertificate(button));
+    });
+
+    certClose.addEventListener('click', closeCertificate);
+    certModal.addEventListener('click', (event) => {
+      if (event.target === certModal) closeCertificate();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && certModal.classList.contains('active')) closeCertificate();
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
